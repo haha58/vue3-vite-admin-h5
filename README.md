@@ -82,6 +82,7 @@ tslint如何禁用错误“声明了someVariable，但从不读取其值” 类�
 ```
 新的解决方案
 首先，在tsconfig.json中关闭noUnusedLocals：
+
 ```
 {
   "compilerOptions": {
@@ -90,14 +91,10 @@ tslint如何禁用错误“声明了someVariable，但从不读取其值” 类�
 }
 ```
 
+
 ### 代码规范问题
 把package.json里面的： "type": "module", 去掉了  默认是 commonjs
 如果不去的话 忽略掉icode里面的 代码格式校验 .eslintrc.js 不生效
 
 
 
-
-
-### 参考资料
-vite 拆分打包
-- https://juejin.cn/post/7044909781227667470
