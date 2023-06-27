@@ -18,22 +18,15 @@ export default defineConfig(({mode}) => {
         // publicDir: 'tess',
         build: {
             rollupOptions: {
-                // manualChunks: {
-                //     'dawei-test': [
-                //         './src/views/backup/test.vue',
-                //         './src/views/backup/test2.vue',
-                //         './src/views/backup/test3.vue'
-                //     ]
-                // }
                 output: {
                     manualChunks(id, {getModuleIds, getModuleInfo}) {
                         // 打包依赖
                         if (id.includes('node_modules')) {
                             // console.log(id.toString().split('node_modules/')[1].split('/')[1]);
-                            //我这里用到其他包不多，最大的就是element-plus我把它单独拿出来，其余的都返回随便一个名字，
-                            // 和之前没有配置相比，文件就只会多了element-plus和一个wq的js
-                            if (id.toString().split('node_modules/')[1].split('/')[1].includes('element-plus')) {
-                                return 'element-plus';
+                            //我这里用到其他包不多，最大的就是vant我把它单独拿出来，其余的都返回随便一个名字，
+                            // 和之前没有配置相比，文件就只会多了vant和一个wq的js
+                            if (id.toString().split('node_modules/')[1].split('/')[1].includes('vant')) {
+                                return 'vant';
                             } else {
                                 return 'vendor';
                             }

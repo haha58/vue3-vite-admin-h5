@@ -1,4 +1,4 @@
-# Vue 3 + TypeScript + Vite
+# Vue 3 + TypeScript + Vite +
 
 This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
 
@@ -20,7 +20,7 @@ If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has a
 
 ### 初始化过程
 
-- 执行命令： pnpm create vite office-app --template vue-ts
+- 执行命令： pnpm create vite vue-best-admin-h5 --template vue-ts
 
 ```
 pnpm i eslint   -D // eslint安装 tips: eslint must be install in Devdependdence, else lint-staged will be error by cannot found.
@@ -97,4 +97,24 @@ tslint如何禁用错误“声明了someVariable，但从不读取其值” 类�
 如果不去的话 忽略掉icode里面的 代码格式校验 .eslintrc.js 不生效
 
 
+### .eslintrc.js配置的说明
 
+```
+root：指定配置文件的根目录，默认为 true，表示该配置文件为根配置文件。
+env：设置代码运行的环境，比如浏览器环境、Node.js 环境等。
+extends：继承其他 ESLint 配置，可以是一个字符串或数组。比如 "eslint:recommended" 表示继承官方推荐的规则，或者自定义的配置文件路径。
+parserOptions：设置解析器选项，比如指定 ECMAScript 版本、支持的语法等。
+rules：配置具体的规则，可以是一个数字、字符串或对象。比如 "semi": ["error", "always"] 表示要求语句末尾必须加上分号。
+globals：定义全局变量，可以是一个对象，键为变量名，值为布尔值，表示是否允许重写。
+plugins：配置插件，可以是一个字符串或数组。用于扩展 ESLint 的功能，例如检查 Vue 组件、TypeScript 语法等。
+overrides：针对特定文件的规则覆盖配置。可以是一个数组，每个元素是一个对象，包含 files、rules 和其他配置项。
+settings：配置一些特定的设置，用于插件或规则的额外功能。
+
+其中extends配置项的说明如下：
+
+eslint:recommended：该配置项继承了 ESLint 官方推荐的一组规则，包括常见的代码错误和最佳实践。
+plugin:vue/vue3-recommended：这是一个 Vue 相关的插件配置项，继承了 Vue 官方推荐的一组规则，用于检查 Vue 3 项目中的代码规范和最佳实践。
+plugin:@typescript-eslint/recommended：这是一个 TypeScript 相关的插件配置项，继承了 @typescript-eslint 推荐的一组规则，用于检查 TypeScript 代码的规范和最佳实践。
+plugin:prettier/recommended：该配置项启用了与 Prettier 代码格式化工具兼容的 ESLint 规则，以确保代码格式的一致性。
+
+```

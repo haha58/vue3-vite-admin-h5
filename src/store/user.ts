@@ -6,7 +6,20 @@ export const useUserStore = defineStore({
     id: 'user',
     state: function () {
         return {
-            name: '行政服务'
+            name: '行政服务',
+            badge: 20,
+            goods: [
+                {name: '插线板', count: 0},
+                {name: '电暖器', count: 0},
+                {name: '电灯', count: 0},
+                {name: '电风扇', count: 0},
+                {name: '文件柜', count: 0},
+                {name: '白板', count: 0},
+                {name: '车证', count: 0},
+                {name: '工卡补办', count: 0},
+                {name: '工位钥匙', count: 0},
+                {name: '闸机钥匙', count: 0}
+            ]
         };
     },
     actions: {

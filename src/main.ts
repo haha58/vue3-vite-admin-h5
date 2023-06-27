@@ -1,5 +1,5 @@
 import {createApp} from 'vue';
-import '@/assets/styles/index.css';
+import '@/assets/styles/index.less';
 import App from './App.vue';
 import store from './store';
 import router from '@/router';

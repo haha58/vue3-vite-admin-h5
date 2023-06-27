@@ -1,3 +1,23 @@
+<script lang="ts" setup>
+import {useUserStore} from '@/store/user';
+import {storeToRefs} from 'pinia';
+import API from '@/api';
+import GoodsItem from '@components/GoodsItem.vue';
+const userStore = useUserStore();
+
+const requestRes = async () => {
+    const res = await API.login('test', 'test');
+    console.log(res);
+};
+
+userStore.updateName('行政服务技术提升'); // 修改
+
+// const { name } = userStore // state可以使用解构获取值， 但是直接解构会让值失去响应式，
+
+const {name, goods} = storeToRefs(userStore); // 而使用 pinia的 storeToRefs 可以在解构的同时，保留其响应式特点
+
+console.log(userStore.fullName); // getters中再运算的值可以直接获取响应式数值
+</script>
 <template>
     <div class="return">
         <h3>Hello</h3>
@@ -7,7 +27,7 @@
             <div class="box">
                 <goods-item
                     v-for="item in goods"
-                    :key="item"
+                    :key="item.name"
                     :count="item.count"
                 >
                     <template #name>{{ item.name }}</template>
@@ -19,7 +39,7 @@
             <div class="box">
                 <goods-item
                     v-for="item in goods"
-                    :key="item"
+                    :key="item.name"
                     :count="item.count"
                 >
                     <template #name>{{ item.name }}</template>
@@ -28,31 +48,6 @@
         </div>
     </div>
 </template>
-
-<script lang="ts" setup>
-import {useUserStore} from '@/store/user';
-import {storeToRefs} from 'pinia';
-import API from '@/api';
-import GoodsItem from '@components/GoodsItem.vue';
-import {useGlobalStore} from '@/store/global.ts';
-
-const {goods} = storeToRefs(useGlobalStore());
-
-const requestRes = async () => {
-    const res = await API.login('test', 'test');
-    console.log(res);
-};
-
-const userStore = useUserStore(); // 获取
-userStore.updateName('行政服务技术提升'); // 修改
-
-// const { name } = userStore // state可以使用解构获取值， 但是直接解构会让值失去响应式，
-
-const {name} = storeToRefs(userStore); // 而使用 pinia的 storeToRefs 可以在解构的同时，保留其响应式特点
-
-console.log(userStore.fullName); // getters中再运算的值可以直接获取响应式数值
-</script>
-
 <style scoped lang="less">
 .return {
     width: 100vw;

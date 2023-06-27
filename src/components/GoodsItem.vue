@@ -18,11 +18,17 @@ const handleClickGoods = () => {
         class="goods-item"
         @click="handleClickGoods"
     >
-        <van-badge :content="count">
+        <van-badge>
             <div
                 class="img"
                 :class="{active: props.count}"
-            ></div>
+            >
+                <img
+                    width="41"
+                    height="41"
+                    src="https://fastly.jsdelivr.net/npm/@vant/assets/logo.png"
+                />
+            </div>
         </van-badge>
         <slot name="name"></slot>
     </div>
@@ -37,7 +43,7 @@ const handleClickGoods = () => {
     flex-direction: column;
     align-items: center;
     margin: 0 0 10px;
-    font-size: 16px;
+    font-size: 24px;
 
     .img {
         width: 80px;

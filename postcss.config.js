@@ -4,13 +4,13 @@ const judgeComponent = (file) => {
     const ignore = ['vant'];
     return ignore.some((item) => path.join(file).includes(path.join('node_modules', item)));
 };
-//  参考方案：https://blog.csdn.net/weixin_42998707/article/details/124150578 
+//  参考方案：https://blog.csdn.net/weixin_42998707/article/details/124150578
 module.exports = {
     plugins: {
-        autoprefixer: { overrideBrowserslist: ['Android 4.1', 'iOS 7.1', 'Chrome > 31', 'ff > 31', 'ie >= 8'] },
+        autoprefixer: {overrideBrowserslist: ['Android 4.1', 'iOS 7.1', 'Chrome > 31', 'ff > 31', 'ie >= 8']},
         'cnjm-postcss-px-to-viewport': {
             unitToConvert: 'px', // 要转化的单位
-            rootValue: 75, 
+            rootValue: 75,
             viewportWidth: 750, // UI设计稿的宽度
             unitPrecision: 3, // 转换后的精度，即小数点位数
             propList: ['*'], // 指定转换的css属性的单位，*代表全部css属性的单位都进行转换
@@ -21,11 +21,11 @@ module.exports = {
             replace: true, // 是否转换后直接更换属性值
             include: [],
             exclude: [], // 设置忽略文件，用正则做目录名匹配
-            customFun: ({ file }) => {
+            customFun: ({file}) => {
                 // 这个自定义的方法是针对处理vant组件下的设计稿为375问题
                 const designWidth = judgeComponent(file) ? 375 : 750;
                 return designWidth;
-            },
-        },
-    },
+            }
+        }
+    }
 };

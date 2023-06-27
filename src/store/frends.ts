@@ -1,9 +1,9 @@
-import { defineStore } from 'pinia';
+import {defineStore} from 'pinia';
 export const useFrendsStore = defineStore({
     id: 'frends',
-    actions: { 
-        setData(data:any) { 
+    actions: {
+        setData(data: any) {
             console.log(data);
         }
-    } 
+    }
 });
