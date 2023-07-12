@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import {showDialog} from 'vant';
-import 'vant/es/dialog/style';
 
 const props = defineProps<{
     count: number;
@@ -8,7 +6,7 @@ const props = defineProps<{
 
 const handleClickGoods = () => {
     if (props.count <= 0) {
-        showDialog({message: '抱歉，该物品已被借用完，请等待', confirmButtonText: '知道了'});
+        alert(2);
     }
 };
 </script>

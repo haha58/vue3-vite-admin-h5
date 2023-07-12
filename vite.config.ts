@@ -1,8 +1,9 @@
 import {defineConfig, loadEnv} from 'vite';
 import vue from '@vitejs/plugin-vue';
 import {resolve} from 'path';
+import AutoImport from 'unplugin-auto-import/vite';
 import Components from 'unplugin-vue-components/vite';
-import {VantResolver} from 'unplugin-vue-components/resolvers';
+import {ElementPlusResolver} from 'unplugin-vue-components/resolvers';
 import {manualChunksPlugin} from 'vite-plugin-webpackchunkname';
 import viteCompression from 'vite-plugin-compression';
 import brotli from 'rollup-plugin-brotli';
@@ -46,8 +47,11 @@ export default defineConfig(({mode}) => {
         },
         plugins: [
             vue(),
+            AutoImport({
+                resolvers: [ElementPlusResolver()]
+            }),
             Components({
-                resolvers: [VantResolver()]
+                resolvers: [ElementPlusResolver()]
             }),
             // viteCompression()
             brotli()
@@ -62,6 +66,13 @@ export default defineConfig(({mode}) => {
                         Cookie: cookie
                     },
                     rewrite: (path) => path.replace(/^\/api/, '')
+                }
+            }
+        },
+        css: {
+            preprocessorOptions: {
+                less: {
+                    additionalData: `@import '@/assets/styles/var.less';`
                 }
             }
         },

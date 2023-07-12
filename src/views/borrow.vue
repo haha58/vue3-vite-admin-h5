@@ -8,7 +8,7 @@ const {goods} = storeToRefs(useUserStore());
 
 <template>
     <div class="borrow">
-        <h3>Hello</h3>
+        <h3>Hello 借用</h3>
         <h3>欢迎使用物品借用~</h3>
         <div class="btn-wrap">
             <span>大伟聊前端</span>
@@ -20,32 +20,17 @@ const {goods} = storeToRefs(useUserStore());
         </div>
         <div class="container">
             <h3 class="title">长期物品</h3>
-            <div class="box">
-                <goods-item
-                    v-for="item in goods"
-                    :key="item.name"
-                    :count="item.count"
-                >
-                    <template #name>{{ item.name }}</template>
-                </goods-item>
-            </div>
+            <div class="box"></div>
         </div>
         <div class="container">
             <h3 class="title">短期物品</h3>
-            <div class="box">
-                <goods-item
-                    v-for="item in goods"
-                    :key="item.name"
-                    :count="item.count"
-                >
-                    <template #name>{{ item.name }}</template>
-                </goods-item>
-            </div>
+            <div class="box"></div>
         </div>
     </div>
 </template>
 
 <style scoped lang="less">
+// @import '@/assets/styles/var.less';
 .borrow {
     width: 100vw;
     height: calc(100vh - var(--van-tabbar-height));
@@ -68,6 +53,8 @@ const {goods} = storeToRefs(useUserStore());
 
         .title {
             padding: 0 45px;
+            color: @color;
+            font-size: @size;
         }
 
         .box {

@@ -40,12 +40,19 @@ pnpm i eslint-config-prettier -D
 上面的这些依赖对应：.prettierrc.js  文件
 ```js
 
+
 - 上面这些对应的命令
 ```
 "lint": "eslint src --fix --ext .ts,.tsx,.vue,.js,.jsx",
 "prettier": "prettier --write ."
 
 ```
+
+- 说明 eslint-plugin-prettier   eslint-config-prettier
+
+prettier：prettier插件的核心代码
+eslint-config-prettier：解决ESLint中的样式规范和prettier中样式规范的冲突，以prettier的样式规范为准，使ESLint中的样式规范自动失效
+eslint-plugin-prettier：将prettier作为ESLint规范来使用
 
 
 
@@ -118,3 +125,30 @@ plugin:@typescript-eslint/recommended：这是一个 TypeScript 相关的插件�
 plugin:prettier/recommended：该配置项启用了与 Prettier 代码格式化工具兼容的 ESLint 规则，以确保代码格式的一致性。
 
 ```
+
+
+-- git commit 提交规范配置
+pnpm install -D @commitlint/cli @commitlint/config-conventional  husky
+
+package.json里面的说明
+```
+"husky": {
+  "hooks": {
+    "pre-commit": "npm run test", // 可以在commit前执行自定义的命令
+    "commit-msg": "commitlint -e $HUSKY_GIT_PARAMS" // 校验commit时添加的描述信息是否符合配置的commit规范
+  }
+}
+
+```
+
+commitlint.config.js 配置文件
+里面的配置项目说明：
+rule配置说明:：
+rule由name和配置数组组成 如：' name: [0, 'always', 72]'，数组中第一位为level，可选0,1,2，0为disable，1为warning，2为error，
+第二位为应用与否，可选always|never，第三位该rule的值。具体配置例子在commitlint.config.js中
+
+
+
+提交例子：
+git commit -m 'feat: 增加 xxx 功能'
+git commit -m 'bug: 修复 xxx 功能'

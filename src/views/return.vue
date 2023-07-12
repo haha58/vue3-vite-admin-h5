@@ -20,35 +20,20 @@ console.log(userStore.fullName); // getters中再运算的值可以直接获取�
 </script>
 <template>
     <div class="return">
-        <h3>Hello</h3>
-        <h3>欢迎使用物品借用~</h3>
+        <h3>Hello 归还</h3>
+        <h3>欢迎使用物品归还~</h3>
         <div class="container">
             <h3 class="title">长期物品</h3>
-            <div class="box">
-                <goods-item
-                    v-for="item in goods"
-                    :key="item.name"
-                    :count="item.count"
-                >
-                    <template #name>{{ item.name }}</template>
-                </goods-item>
-            </div>
+            <div class="box"></div>
         </div>
         <div class="container">
             <h3 class="title">短期物品</h3>
-            <div class="box">
-                <goods-item
-                    v-for="item in goods"
-                    :key="item.name"
-                    :count="item.count"
-                >
-                    <template #name>{{ item.name }}</template>
-                </goods-item>
-            </div>
+            <div class="box"></div>
         </div>
     </div>
 </template>
 <style scoped lang="less">
+@import '@/assets/styles/var.less';
 .return {
     width: 100vw;
     height: calc(100vh - var(--van-tabbar-height));
